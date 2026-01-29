@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 3</title>
+    <link rel="icon" type="image/x-icon" href= "Logo_last.png" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <style>
+        body {
+            /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .main-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px auto;
+            /* max-width: 1000px; */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .activity-title {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .subject-badge {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        
+        .question-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #4ecdc4;
+            transition: all 0.3s ease;
+        }
+        
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .question-number {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .answer-btn {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+        }
+        
+        .answer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(78, 205, 196, 0.4);
+            background: linear-gradient(45deg, #44a08d, #4ecdc4);
+        }
+        
+        .hide-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff5252);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        .hide-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+            background: linear-gradient(45deg, #ff5252, #ff6b6b);
+        }
+        
+        .answer-content {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border-left: 4px solid #4ecdc4;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .answer-title {
+            color: #2c3e50;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        
+        .state-section {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 3px solid #ff6b6b;
+        }
+        
+        .state-title {
+            color: #ff6b6b;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .examples {
+            background: rgba(78, 205, 196, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-style: italic;
+            color: #2c3e50;
+        }
+        
+        .instructions-section {
+            background: linear-gradient(135deg, #EEEEEE 0%, #E8E8E8 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .instructions-title {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .instructions-list {
+            font-size: 1.2rem;
+            color: #34495e;
+            line-height: 1.8;
+        }
+        
+        .instructions-list li {
+            margin-bottom: 12px;
+            padding-left: 10px;
+        }
+        
+        .instructions-list a {
+            color: #3498db;
+            font-weight: bold;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .instructions-list a:hover {
+            color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="header" style="width:100%; box-shadow:5px 5px 10px rgb(0, 0, 0); padding-bottom:10px;">
+        <img src="Logo.png" width="5%" style="float:left; margin-top:22px;" class="img-responsive">
+        <span><img src="header.png" width="30%" height="auto" class="img-responsive"></span>
+    </div>
+
+    <div class="container">
+        <div class="main-container">
+
+            <div class="instructions-section" style="margin-bottom: 2%;">
+                <h3 class="instructions-title">📋 Instructions</h3>
+                <ol class="instructions-list">
+                  <li> Read the question and discuss your answer with the teacher</li>
+<li>After discussion, click on Show Answer and note it down on your notebook</li>
+                </ol>
+            </div>
+            
+            <h1 class="activity-title">Short Answer Questions</h1>
+            <!-- <div class="text-center">
+                <span class="subject-badge">MATTER & ATOMIC STRUCTURE</span>
+            </div> -->
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q1</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+               Who first put forward the idea of ‘atoms’ and what does the word ‘atomos’ mean?
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer1', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer1" class="answer-content" style="display: none;">
+                <p>
+                   The idea of atoms was first put forward by the Greek philosopher named Democritus in the 6th century. He suggested that if you keep dividing a piece of stone (matter) into smaller and smaller pieces, you would eventually reach a particle that could no longer be divided. He called these particles “atomos,” which means indivisible in the Greek language.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q2</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+             Name the force that:
+<br>(a) Attracts electrons to the nucleus: _________________
+<br>(b) Makes proton repel each other: ___________________
+<br>(c) Holds protons together in the nucleus: _________________
+<br><br><i><b><u>Hint:</u></b> Strong nuclear force, Electrostatic attraction, Electrostatic repulsion</i>
+        </div>
+       
+
+            <button class="answer-btn" onclick="toggleAnswer('answer2', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer2" class="answer-content" style="display: none;">
+                <p>
+                 (a) <b> __Electrostatic_attraction_</b>
+<br>(b) <b>__Electrostatic_repulsion_</b>
+<br>(c) <b>_Strong_nuclear_force_</b>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q3</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                Observe the given diagram of an atom and write the names of the labelled parts A, B, C, D, E, and F.
+                <br><img width="35%" src="./2.png" alt="">
+                <br>
+                A: __________________
+<br>B: __________________
+<br>C: __________________
+<br>D: __________________
+<br>E: __________________
+<br>F: __________________
+<br><br>
+<i><b><u>Hint:</u></b> Nucleus, Orbital, Neutron, Electron, Proton, Electron cloud</i>
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer3', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer3" class="answer-content" style="display: none;">
+                <p>
+A: <b>_Electron__</b>
+<br>B: <b>_Orbital_</b>
+<br>C: <b>_Electron_cloud__</b>
+<br>D: <b>_Proton__</b>
+<br>E: <b>_Neutron__</b>
+<br>F: <b>_Nucleus_</b>
+
+                </p>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q4</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                Describe the symbol, charge, location, and relative mass of the three subatomic particles: electron, proton, and neutron. 
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer4', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer4" class="answer-content" style="display: none;">
+                <p>
+                    <img width="60%" src="./1.png" alt="">
+                </p>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q5</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                Explain how the electron cloud is different from orbitals in an atom.
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer5', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer5" class="answer-content" style="display: none;">
+                <p>
+                    Orbitals are regions where the probability of finding an electron is highest. Together, these orbitals form the electron cloud around the nucleus. The electron cloud represents the region around the nucleus where electrons are most likely to be found.
+                </p>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q6</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                What are stationary orbits?
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer6', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer6" class="answer-content" style="display: none;">
+                <p>
+                    Stationary orbits are the fixed paths around the nucleus where electrons revolve without losing or gaining energy. Each orbit has a definite energy level, so electrons remain stable while moving in these orbits.
+                </p>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q7</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                Is an atom really indivisible? Explain your answer.
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer7', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer7" class="answer-content" style="display: none;">
+                <p>
+                    No, atoms are not indivisible. From the experiments of J.J. Thomson, Rutherford, and James Chadwick, we know that atoms contain smaller particles. They are made up of electrons, protons, and neutrons, which are known as subatomic particles. This proves that atoms can be divided into smaller components.
+                </p>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q8</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                How is an atom electrically neutral? Explain.
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer8', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer8" class="answer-content" style="display: none;">
+                <p>
+                    The number of electrons surrounding the nucleus of an atom is exactly equal to the number of protons present in the nucleus. As a result, the positive charge of the protons is exactly balanced by the negative charge of the electrons. Thus, an atom is an electrically neutral particle, meaning it has no overall charge.
+                </p>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+
+           
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(answerId, button) {
+            const answerDiv = document.getElementById(answerId);
+            
+            if (answerDiv.style.display === 'none') {
+                answerDiv.style.display = 'block';
+                button.innerHTML = '🙈 Hide Answer';
+                button.className = 'hide-btn';
+            } else {
+                answerDiv.style.display = 'none';
+                button.innerHTML = '🔍 Show Answer';
+                button.className = 'answer-btn';
+            }
+        }
+    </script>
+</body>
+</html>
